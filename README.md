@@ -301,10 +301,6 @@ vectorsearch/
 ## Community & Publishing Resources
 
 - **YouTube Demo Video (Full HD 1080p):** [https://youtu.be/TJt64yiau28](https://youtu.be/TJt64yiau28)
-- **In-Repo MP4 Video:** [`demo/alloypulse_ai_demo.mp4`](demo/alloypulse_ai_demo.mp4)
-- **Animated Google Cloud Architecture SVG:** [`docs/alloypulse_gcp_architecture.svg`](docs/alloypulse_gcp_architecture.svg)
-- **Interactive Animated Mindmap & 1→7 Walkthrough:** [`docs/architecture_mindmap.html`](docs/architecture_mindmap.html)
 - **Medium Article (Ready to Publish):** [`MEDIUM_ARTICLE.md`](MEDIUM_ARTICLE.md)
 - **AEO Technical Guide:** [`TUTORIAL.md`](TUTORIAL.md)
-- **5-Minute Demo Video Script:** [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
 - **Companion Jupyter Notebook:** [`notebooks/alloydb_scann_hands_on.ipynb`](notebooks/alloydb_scann_hands_on.ipynb)
