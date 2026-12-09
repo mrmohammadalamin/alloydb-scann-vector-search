@@ -340,6 +340,6 @@ gcloud alloydb clusters delete alloypulse-cluster --region=us-central1 --force -
 ## Explore the Full Open-Source Repository
 
 Grab the full source code, interactive animated architecture mindmap, Cloud Run Terraform/gcloud provisioning scripts, AlloyDB Omni Docker Compose setup, and companion Jupyter Notebook on GitHub:
-- **Repository:** *(insert your GitHub URL once pushed)*
-- **Interactive Animated Mindmap:** `docs/architecture_mindmap.html`
-- **Hands-On Notebook:** `notebooks/alloydb_scann_hands_on.ipynb`
+- **Repository:** https://github.com/mrmohammadalamin/alloydb-scann-vector-search
+- **Interactive Animated Mindmap:** [`docs/architecture_mindmap.html`](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/blob/main/docs/architecture_mindmap.html)
+- **Hands-On Notebook:** [`notebooks/alloydb_scann_hands_on.ipynb`](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/blob/main/notebooks/alloydb_scann_hands_on.ipynb)
