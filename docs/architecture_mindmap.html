@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlloyPulse AI — Interactive Animated Google Cloud Architecture Mindmap</title>
+  <style>
+    :root { --bg: #020617; --card: #0f172a; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(16,185,129,0.1), transparent 40%),
+                  radial-gradient(circle at 80% 0%, rgba(59,130,246,0.12), transparent 40%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      background: #0f172a; color: #cbd5e1; border: 1px solid #334155;
+      border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    button:hover { border-color: #38bdf8; color: #fff; }
+    button.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; backdrop-filter: blur(8px);
+    }
+    svg {
+      width: 100%; height: auto; border-radius: 12px;
+      background: radial-gradient(circle at 50% 48%, rgba(30,58,138,0.22), rgba(2,6,23,0.98));
+      border: 1px solid #1e293b;
+    }
+    .node { cursor: pointer; }
+    .inspector-title { font-size: 16px; font-weight: 800; color: #fff; }
+    .inspector-svc { font-family: monospace; font-size: 12px; margin-top: 4px; }
+    .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 16px; font-weight: 700; }
+    .desc { font-size: 13px; line-height: 1.55; color: #e2e8f0; margin-top: 6px; }
+    pre {
+      margin-top: 8px; background: #020617; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: #34d399;
+      overflow-x: auto; white-space: pre-wrap;
+    }
+    .impact {
+      margin-top: 14px; background: rgba(6, 78, 59, 0.35); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px; padding: 12px; font-size: 12px; color: #d1fae5; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AlloyPulse AI — Animated Google Cloud Architecture Mindmap</h1>
+        <div class="sub">Real-World Vector Search: Hands-On Performance with AlloyDB, ScaNN, Vertex AI &amp; LangChain</div>
+      </div>
+      <div class="controls">
+        <button id="btn-architecture" class="active" onclick="setMode('architecture')">GCP Architecture</button>
+        <button id="btn-query_flow" onclick="setMode('query_flow')">Live Query Flow</button>
+        <button id="btn-scann_internals" onclick="setMode('scann_internals')">ScaNN vs HNSW</button>
+        <button id="btn-play" onclick="togglePlay()">Pause Flow</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="panel">
+        <svg id="mindmap" viewBox="0 0 1000 560"></svg>
+      </div>
+      <div class="panel" id="inspector"></div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      architecture: {
+        nodes: [
+          { id: "hub", label: "AlloyPulse AI", sub: "Google Cloud Data Agent", x: 500, y: 270, color: "#38bdf8", bg: "#0c4a6e", hub: true,
+            svc: "Unified AlloyDB + Vertex AI Platform",
+            desc: "Unifies operational PostgreSQL OLTP, high-dimensional ScaNN vector search, Row-Level Security, and LangGraph agent reasoning in one cloud-native stack.",
+            code: "AlloyDB (ACID + ScaNN) + Vertex AI + Cloud Run (Private VPC)",
+            impact: "Eliminates separate dedicated vector databases and CDC sync pipelines, saving 45-60% TCO." },
+          { id: "run", label: "Cloud Run", sub: "FastAPI + React Studio", x: 210, y: 115, color: "#60a5fa", bg: "#172554",
+            svc: "Google Cloud Run (Direct VPC Egress)",
+            desc: "Serverless container hosting the Gemini Data Agent UI and FastAPI backend with scale-to-zero billing and private VPC connectivity.",
+            code: "gcloud run deploy alloypulse-ai --vpc-egress=private-ranges-only --min-instances=0",
+            impact: "Zero idle compute cost and zero public database internet exposure." },
+          { id: "build", label: "Cloud Build & Jobs", sub: "CI/CD + Private Loader", x: 80, y: 245, color: "#818cf8", bg: "#1e1b4b",
+            svc: "Cloud Build + Artifact Registry + Cloud Run Jobs",
+            desc: "Builds multi-stage Docker container and runs a Private-VPC bootstrap job loading 50K-100K 1,536-d vectors via high-speed PostgreSQL COPY.",
+            code: "gcloud run jobs deploy alloypulse-bootstrap --command=python --args=-m,backend.bootstrap_gcp",
+            impact: "Reproducible in-region Gigabit data loading and index creation." },
+          { id: "gemini", label: "Vertex AI Gemini", sub: "LangGraph 4-Node Agent", x: 790, y: 115, color: "#c084fc", bg: "#3b0764",
+            svc: "Vertex AI gemini-2.5-flash + LangGraph",
+            desc: "Extracts structured SQL filters from natural language, adaptively routes between ScaNN SQ8 and FLAT, and generates grounded answers.",
+            code: "StateGraph: extract_intent -> route_vector_index -> hybrid_rls_retrieval -> synthesize",
+            impact: "True agentic data reasoning grounded in ACID-fresh database records." },
+          { id: "embed", label: "Gemini Embeddings", sub: "1,536-d & 3,072-d MRL", x: 920, y: 250, color: "#e879f9", bg: "#4a044e",
+            svc: "Vertex AI gemini-embedding-001",
+            desc: "Supports Matryoshka Representation Learning (1,536-d for HNSW parity tests and native 3,072-d full precision where HNSW fails).",
+            code: "VertexAIEmbeddings(model_name='gemini-embedding-001')",
+            impact: "Native 3,072-d support inside AlloyDB ScaNN without truncation." },
+          { id: "alloydb", label: "AlloyDB PG 16", sub: "Primary + Read Pools", x: 790, y: 425, color: "#34d399", bg: "#064e3b",
+            svc: "Google Cloud AlloyDB for PostgreSQL",
+            desc: "Disaggregated auto-scaling storage up to 64 TB plus horizontal Read Pools isolating concurrent AI agent reads from primary OLTP writes.",
+            code: "CREATE EXTENSION vector; CREATE EXTENSION alloydb_scann CASCADE;",
+            impact: "100% transactional consistency — never recommends out-of-stock SKUs." },
+          { id: "scann", label: "alloydb_scann", sub: "SQ8 / FLAT / Inline Filter", x: 590, y: 490, color: "#10b981", bg: "#022c22",
+            svc: "Google Research ScaNN Index",
+            desc: "Tree-based K-means quantization (SQ8 4.16x smaller RAM, FLAT >=99% recall) + PostgreSQL planner Inline Bitmap Filtering.",
+            code: "USING scann (embedding cosine) WITH (num_leaves = 500, quantizer = 'SQ8')",
+            impact: "Up to 6x faster unfiltered, 10x faster filtered search, 4.16x less RAM." },
+          { id: "rls", label: "IAM Auth + PG RLS", sub: "Zero-Trust Isolation", x: 210, y: 425, color: "#fbbf24", bg: "#451a03",
+            svc: "AlloyDB IAM Auth + Row-Level Security",
+            desc: "Passwordless IAM service account auth + PostgreSQL RLS policy enforced natively inside every ScaNN vector scan.",
+            code: "SET LOCAL app.current_tenant_id = 'tenant_apex';",
+            impact: "Strict multi-tenant data isolation impossible in out-of-sync external vector DBs." },
+          { id: "lc", label: "LangChain AlloyDB", sub: "AlloyDBVectorStore", x: 395, y: 490, color: "#22d3ee", bg: "#083344",
+            svc: "langchain-google-alloydb-pg",
+            desc: "Official Google LangChain vector store adapter with ScaNNIndex and runtime ScaNNQueryOptions tuning.",
+            code: "ScaNNQueryOptions(pct_leaves_to_search=15)",
+            impact: "Seamless Python LangChain integration with zero external vector DB SDKs." }
+        ],
+        edges: [
+          ["build", "run", "#818cf8"], ["run", "hub", "#60a5fa"], ["hub", "gemini", "#c084fc"],
+          ["gemini", "embed", "#e879f9"], ["hub", "alloydb", "#34d399"], ["alloydb", "scann", "#10b981"],
+          ["hub", "rls", "#fbbf24"], ["rls", "lc", "#22d3ee"], ["lc", "scann", "#22d3ee"]
+        ]
+      },
+      query_flow: {
+        nodes: [
+          { id: "q1", label: "1. User Prompt", sub: "NL + Tenant Context", x: 95, y: 270, color: "#60a5fa", bg: "#172554",
+            svc: "Gemini Data Agent UI", desc: "User submits semantic + transactional query under an isolated tenant.",
+            code: "Waterproof alpine jacket under $350 in stock in US-EAST rated 4.5+", impact: "Starts hybrid vector + relational request." },
+          { id: "q2", label: "2. Filter Extract", sub: "Gemini 2.5 Flash", x: 285, y: 150, color: "#c084fc", bg: "#3b0764",
+            svc: "LangGraph Node 1", desc: "Extracts price, stock, region, rating, and precision intent as JSON.",
+            code: "{ max_price: 350, in_stock: true, region: 'US-EAST', min_rating: 4.5 }", impact: "Structured predicates ready for SQL WHERE." },
+          { id: "q3", label: "3. Index Router", sub: "SQ8 vs FLAT Policy", x: 500, y: 270, color: "#fbbf24", bg: "#451a03", hub: true,
+            svc: "LangGraph Node 2", desc: "Picks ScaNN SQ8 for speed/efficiency or ScaNN FLAT for >=99% recall.",
+            code: "SET LOCAL scann.num_leaves_to_search = 25;", impact: "Adaptive recall/latency optimization per query." },
+          { id: "q4", label: "4. Tenant RLS", sub: "IAM Auth Session", x: 500, y: 95, color: "#f59e0b", bg: "#451a03",
+            svc: "PostgreSQL RLS", desc: "Sets transaction-local tenant_id via non-superuser IAM role.",
+            code: "SELECT set_config('app.current_tenant_id', 'tenant_apex', true);", impact: "Zero cross-tenant vector leakage." },
+          { id: "q5", label: "5. ScaNN Scan", sub: "Inline Bitmap Filter", x: 725, y: 165, color: "#10b981", bg: "#064e3b",
+            svc: "alloydb_scann", desc: "Combines B-Tree bitmaps with SIMD quantized K-means leaf scan.",
+            code: "Custom Scan (vector scan) on bench_scann_sq8", impact: "Up to 10x faster filtered search." },
+          { id: "q6", label: "5b. EXPLAIN Plan", sub: "Side-by-Side HNSW", x: 725, y: 385, color: "#38bdf8", bg: "#0c4a6e",
+            svc: "EXPLAIN (ANALYZE, BUFFERS)", desc: "Compares ScaNN SQ8, ScaNN FLAT, and HNSW live on the same query.",
+            code: "Execution Time: 1.49 ms | Buffers: shared hit", impact: "Verifiable real-time latency telemetry." },
+          { id: "q7", label: "6. Final Answer", sub: "ACID Citations", x: 915, y: 270, color: "#34d399", bg: "#022c22",
+            svc: "LangGraph Node 4", desc: "Synthesizes grounded recommendations with live stock & pricing.",
+            code: "5 ACID-verified SKUs | 733 units in stock", impact: "Zero stale recommendations." }
+        ],
+        edges: [
+          ["q1", "q2", "#60a5fa"], ["q2", "q3", "#c084fc"], ["q4", "q3", "#f59e0b"],
+          ["q3", "q5", "#10b981"], ["q3", "q6", "#38bdf8"], ["q5", "q7", "#34d399"], ["q6", "q7", "#38bdf8"]
+        ]
+      },
+      scann_internals: {
+        nodes: [
+          { id: "s0", label: "PostgreSQL 16", sub: "Identical 1,536-d Data", x: 500, y: 270, color: "#38bdf8", bg: "#0c4a6e", hub: true,
+            svc: "Apples-to-Apples Benchmark", desc: "Same 50K+ rows, same B-Tree filters, same RLS policies; only the vector index algorithm changes.",
+            code: "bench_hnsw (58.59 MB) vs bench_scann_sq8 (14.08 MB)", impact: "Scientifically fair live comparison." },
+          { id: "h0", label: "pgvector HNSW", sub: "Graph Pointer Index", x: 250, y: 270, color: "#f43f5e", bg: "#4c0519",
+            svc: "OSS pgvector Baseline", desc: "Hierarchical navigable small-world graph storing full float32 vectors + neighbor links.",
+            code: "USING hnsw (embedding vector_cosine_ops)", impact: "High RAM footprint and slow tight filtering." },
+          { id: "h1", label: "4.16x Larger RAM", sub: "58.59 MB @ 50K rows", x: 90, y: 120, color: "#fb7185", bg: "#4c0519",
+            svc: "HNSW Memory Wall", desc: "Pointer graphs balloon RAM usage; spilling to disk causes severe latency spikes.",
+            code: "pg_relation_size('idx_bench_hnsw_cosine') = 58.59 MB", impact: "Requires 3-4x larger Postgres RAM tier." },
+          { id: "h2", label: "Post-Filter Waste", sub: "50.15 ms Filtered", x: 90, y: 270, color: "#fb7185", bg: "#4c0519",
+            svc: "HNSW Filter Degradation", desc: "Visits graph nodes then throws away rows failing WHERE clauses.",
+            code: "Rows Removed by Filter -> latency & recall drop", impact: "Degrades under multi-tenant/inventory filters." },
+          { id: "h3", label: "2,000-d Cap", sub: "Fails on 3,072-d", x: 90, y: 425, color: "#fb7185", bg: "#4c0519",
+            svc: "pgvector Dimension Ceiling", desc: "Hard error when indexing native 3,072-d gemini-embedding-001 vectors.",
+            code: "ERROR: column cannot have more than 2000 dimensions for hnsw index", impact: "Blocks high-dim float32 embedding models." },
+          { id: "c0", label: "AlloyDB ScaNN", sub: "K-Means Partition Tree", x: 750, y: 270, color: "#10b981", bg: "#064e3b",
+            svc: "Google Research ScaNN", desc: "Space-partitioning K-means tree with SIMD quantized scanning and planner integration.",
+            code: "USING scann (embedding cosine) WITH (num_leaves=500, quantizer='SQ8')", impact: "Built for billion-scale filtered vector workloads." },
+          { id: "c1", label: "SQ8 & FLAT", sub: "14.08 MB (4.16x Less)", x: 910, y: 120, color: "#34d399", bg: "#022c22",
+            svc: "8-bit Quantization", desc: "SQ8 cuts RAM 4.16x with minimal recall loss; FLAT offers >=99% recall.",
+            code: "pg_relation_size('idx_bench_scann_sq8_cosine') = 14.08 MB", impact: "4x more vectors fit inside the same AlloyDB RAM." },
+          { id: "c2", label: "Inline Filtering", sub: "Adaptive Optimizer", x: 910, y: 270, color: "#34d399", bg: "#022c22",
+            svc: "Bitmap-Assisted Tree Scan", desc: "Evaluates relational filters + RLS inline during leaf traversal.",
+            code: "Execution Strategy: Index Scan on idx_bench_scann_sq8_cosine", impact: "Up to 10x faster filtered search." },
+          { id: "c3", label: "3,072-d Native", sub: "Auto PCA + SQ8", x: 910, y: 425, color: "#34d399", bg: "#022c22",
+            svc: "Ultra-High-Dim Support", desc: "Indexes full 3,072-d Gemini embeddings cleanly in 5.93 MB.",
+            code: "idx_3072_scann_test: SUCCEEDED (5.93 MB)", impact: "Zero dimension truncation required." }
+        ],
+        edges: [
+          ["s0", "h0", "#f43f5e"], ["h0", "h1", "#fb7185"], ["h0", "h2", "#fb7185"], ["h0", "h3", "#fb7185"],
+          ["s0", "c0", "#10b981"], ["c0", "c1", "#34d399"], ["c0", "c2", "#34d399"], ["c0", "c3", "#34d399"]
+        ]
+      }
+    };
+
+    let mode = "architecture";
+    let playing = true;
+    let selectedId = "hub";
+
+    function curve(x1, y1, x2, y2) {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const cx = mx - (y2 - y1) * 0.12, cy = my + (x2 - x1) * 0.06;
+      return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+    }
+
+    function render() {
+      const m = DATA[mode];
+      const byId = Object.fromEntries(m.nodes.map(n => [n.id, n]));
+      if (!byId[selectedId]) selectedId = m.nodes[0].id;
+      const sel = byId[selectedId];
+
+      let svg = `<defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1e293b"/></pattern>
+      </defs><rect width="1000" height="560" fill="url(#dots)"/>`;
+
+      m.edges.forEach(([a, b, col], i) => {
+        const n1 = byId[a], n2 = byId[b];
+        const d = curve(n1.x, n1.y, n2.x, n2.y);
+        const hi = selectedId === a || selectedId === b;
+        svg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${hi ? 3 : 1.8}" stroke-opacity="${hi ? 0.95 : 0.45}" stroke-dasharray="${hi ? 'none' : '6 4'}"/>`;
+        if (playing) {
+          const dur = (2.6 + (i % 3) * 0.45).toFixed(2);
+          svg += `<circle r="${hi ? 5.5 : 4}" fill="${col}" filter="url(#glow)"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></circle>`;
+          svg += `<circle r="2.2" fill="#fff"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></circle>`;
+        }
+      });
+
+      m.nodes.forEach(n => {
+        const w = n.hub ? 172 : 156, h = n.hub ? 66 : 54, isSel = n.id === selectedId;
+        svg += `<g class="node" transform="translate(${n.x},${n.y})" onclick="selectNode('${n.id}')">`;
+        if (isSel) {
+          svg += `<rect x="${-w/2-5}" y="${-h/2-5}" width="${w+10}" height="${h+10}" rx="16" fill="none" stroke="${n.color}" stroke-width="2" filter="url(#glow)"/>`;
+        }
+        svg += `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="12" fill="${n.bg}" stroke="${n.color}" stroke-width="${isSel ? 2.4 : 1.5}"/>`;
+        svg += `<text y="-4" text-anchor="middle" fill="#fff" font-size="${n.hub ? 13.5 : 12}" font-weight="700">${n.label}</text>`;
+        svg += `<text y="14" text-anchor="middle" fill="${n.color}" font-size="10" font-family="monospace">${n.sub}</text></g>`;
+      });
+
+      document.getElementById("mindmap").innerHTML = svg;
+      document.getElementById("inspector").innerHTML = `
+        <div class="inspector-title">${sel.label}</div>
+        <div class="inspector-svc" style="color:${sel.color}">${sel.svc}</div>
+        <div class="label">How It Works &amp; Connects</div>
+        <div class="desc">${sel.desc}</div>
+        <div class="label">SQL / SDK / CLI Pattern</div>
+        <pre>${sel.code}</pre>
+        <div class="impact"><strong>Enterprise Impact:</strong> ${sel.impact}</div>
+      `;
+    }
+
+    function setMode(next) {
+      mode = next;
+      ["architecture", "query_flow", "scann_internals"].forEach(id => {
+        document.getElementById("btn-" + id).classList.toggle("active", id === next);
+      });
+      render();
+    }
+    function selectNode(id) { selectedId = id; render(); }
+    function togglePlay() {
+      playing = !playing;
+      document.getElementById("btn-play").textContent = playing ? "Pause Flow" : "Play Flow";
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>

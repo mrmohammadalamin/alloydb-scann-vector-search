@@ -1,0 +1,31 @@
+services:
+  alloydb-omni:
+    image: google/alloydbomni:16
+    container_name: alloypulse-omni
+    restart: unless-stopped
+    shm_size: "4g"
+    environment:
+      POSTGRES_PASSWORD: ${OMNI_PASSWORD:-alloydb_local_dev_password}
+      POSTGRES_DB: ${OMNI_DATABASE:-alloypulse}
+      POSTGRES_USER: ${OMNI_USER:-postgres}
+    ports:
+      - "${OMNI_PORT:-5432}:5432"
+    volumes:
+      - alloydb_omni_data:/var/lib/postgresql/data
+      - ./infra/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    command: >
+      postgres
+      -c shared_buffers=2GB
+      -c effective_cache_size=4GB
+      -c maintenance_work_mem=2GB
+      -c work_mem=64MB
+      -c max_parallel_workers_per_gather=4
+      -c scann.enable_preview_features=on
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${OMNI_USER:-postgres} -d ${OMNI_DATABASE:-alloypulse}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  alloydb_omni_data:
