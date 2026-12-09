@@ -10,64 +10,40 @@
 
 It solves a core real-world enterprise AI challenge: running **high-dimensional semantic vector search** combined with **real-time ACID transactional filters** (`in_stock`, `price`, `rating`, `warehouse_region`) and **zero-trust PostgreSQL Row-Level Security (RLS)** inside a **single database** — without the 4x RAM bloat of `pgvector` HNSW or the cost, sync lag, and security drift of a separate vector database.
 
-> **Interactive Animated Architecture Mindmap:** Open [`docs/architecture_mindmap.html`](docs/architecture_mindmap.html) in any browser (or visit the **Animated Mindmap** tab in the live web studio) to explore animated data flows across 3 interactive views: *GCP Architecture*, *Live Query Flow*, and *ScaNN vs. HNSW Internals*.
+---
+
+## Animated Google Cloud Solution Architecture & Working Flows
+
+![AlloyPulse AI — Animated Google Cloud Solution Architecture & Working Flows](docs/alloypulse_gcp_architecture.svg)
+
+> **Interactive Version (Click Nodes + Auto-Walkthrough 1→7 + Light/Dark Toggle):**  
+> Open [`docs/architecture_mindmap.html`](docs/architecture_mindmap.html) in any browser — or explore the **Animated Mindmap** tab inside the live Cloud Run web studio — to step interactively through **GCP Docs Architecture**, **GCP Mindmap**, and **ScaNN vs. HNSW Internals**.
 
 ---
 
-## Architecture Diagrams & Multi-View Technical Mindmaps
+## Step-by-Step Working Flow: Which Process Uses Which Google Cloud Service?
 
-### 1. End-to-End Google Cloud System Architecture
-
-```mermaid
-flowchart TB
-    User["Enterprise User / Developer Browser"] -->|HTTPS| CloudRun
-
-    subgraph Serverless["Google Cloud Run (us-central1, min-instances=0)"]
-        CloudRun["AlloyPulse AI Unified Container (React + Recharts UI + FastAPI)"]
-        subgraph Agent["Gemini Data Agent (LangGraph 4-Node StateGraph)"]
-            N1["1. Intent & Filter Extraction (Gemini 2.5 Flash)"]
-            N2["2. Adaptive Index Router (ScaNN SQ8 vs FLAT)"]
-            N3["3. Hybrid RLS Vector Retrieval (langchain-google-alloydb-pg)"]
-            N4["4. Grounded Merchandising Synthesis"]
-            N1 --> N2 --> N3 --> N4
-        end
-        CloudRun --> Agent
-    end
-
-    Agent --> Vertex["Vertex AI (gemini-2.5-flash + gemini-embedding-001 MRL 1536d/3072d)"]
-
-    subgraph PrivateVPC["Private VPC / Private Service Access (Zero Public DB IP)"]
-        Bootstrap["Cloud Run Job: alloypulse-bootstrap (COPY 50K-100K Rows + Index DDL)"]
-        subgraph AlloyDB["Google Cloud AlloyDB for PostgreSQL 16"]
-            Primary["Primary Instance (ACID OLTP + RLS + IAM Auth)"]
-            ReadPool["Read Pools (Horizontal AI Agent Read Scaling)"]
-            ScaNN["alloydb_scann (SQ8 4.16x less RAM | FLAT >=99% Recall | Inline Filtering)"]
-            HNSW["pgvector HNSW (Benchmark Baseline)"]
-            ML["google_ml_integration (In-DB ML Support)"]
-            Storage["Disaggregated Intelligent Storage (Auto-Scaling up to 64 TB)"]
-            Primary --- Storage
-            ReadPool --- Storage
-            Primary --- ScaNN
-            Primary --- HNSW
-            Primary --- ML
-        end
-        Bootstrap -->|"In-Region Private IP COPY"| Primary
-    end
-
-    N3 -->|"Direct VPC Egress + Passwordless IAM Auth + mTLS"| Primary
-    CloudBuild["Cloud Build + Artifact Registry"] -.->|"CI/CD Container Image"| CloudRun
-    CloudBuild -.->|"CI/CD Container Image"| Bootstrap
-```
+| Step | Application / AI Process | Google Cloud Service Used | Exact Technical Mechanism & Benefit |
+| :---: | :--- | :--- | :--- |
+| **1** | **User Prompt & Tenant Selection** | **Cloud Run HTTPS Edge** | User submits natural language + strict filters (*"waterproof alpine jacket under \$350 in stock in US-EAST rated 4.5+"*) under an isolated tenant (`tenant_apex`). |
+| **2** | **Serverless UI & API Serving** | **Google Cloud Run Service** (`min=0`) | Single multi-stage container serving React/Recharts Studio + FastAPI with **Direct VPC Egress** (`private-ranges-only`) and scale-to-zero billing. |
+| **3** | **Structured Filter Extraction & Grounded Synthesis** | **Vertex AI — Gemini 2.5 Flash** (`gemini-2.5-flash`) | LangGraph Node 1 extracts SQL predicates (`in_stock`, `max_price`, `region`, `min_rating`, `precision_intent`); Node 4 synthesizes live ACID-verified recommendations. |
+| **4** | **High-Dimensional Vectorization** | **Vertex AI Embeddings** (`gemini-embedding-001`) + `google_ml_integration` | Matryoshka (MRL) **1,536-d** vectors for apples-to-apples HNSW/ScaNN benchmarking + full **3,072-d** vectors proving ScaNN handles dimensions where HNSW fails (>2,000-d cap). |
+| **5** | **Adaptive Routing & Zero-Trust Tenant Isolation** | **Google Cloud AlloyDB (PostgreSQL 16.15)** + **Cloud IAM** + **Private VPC** | LangGraph Node 2 picks **ScaNN `SQ8`** (fast, 4.16x less RAM) vs **ScaNN `FLAT`** (≥99% recall); connects via **passwordless IAM Auth** (`alloydbiamuser`) and enforces `SET LOCAL app.current_tenant_id` **PostgreSQL RLS**. |
+| **6** | **Hybrid Filtered Vector Search** | **AlloyDB ScaNN Extension** (`alloydb_scann v0.1.4`) + `langchain-google-alloydb-pg` | Pairs composite B-Tree indexes with K-means quantized leaf scans (**Inline Bitmap Filtering** & **Adaptive Filtering**) — returning Top-K ACID-fresh rows + live `EXPLAIN (ANALYZE, BUFFERS)`. |
+| **7** | **CI/CD & In-Region Bulk Vector Loading** | **Cloud Build** + **Artifact Registry** + **Cloud Run Jobs** | Hardened container built in Cloud Build; Private-VPC Cloud Run Job (`alloypulse-bootstrap`) loads 200K vectors via high-speed PostgreSQL `COPY` and builds all HNSW & ScaNN indexes with zero Public IP. |
 
 ---
 
-### 2. Google Cloud Architecture Mindmap View
+## Multi-View Technical Mindmaps & Sequence Diagrams
+
+### 1. Google Cloud Component & Technology Mindmap
 
 ```mermaid
 mindmap
   root((AlloyPulse AI on Google Cloud))
     Google Cloud AlloyDB
-      PostgreSQL 16.15
+      PostgreSQL 16.15 (Private IP Only)
       alloydb_scann v0.1.4
         SQ8 8-bit Quantization (4.16x Less RAM)
         FLAT Mode (>=99% Recall)
@@ -76,71 +52,67 @@ mindmap
         Native 3,072-d PCA Support
       pgvector v0.8.7 (HNSW Baseline)
       google_ml_integration v1.6.7
-      Disaggregated Storage & Read Pools
+      Disaggregated Storage (up to 64 TB) & Read Pools
     Google AI & Agentic Layer
       Vertex AI Gemini 2.5 Flash
       gemini-embedding-001 (1536d MRL & 3072d)
-      LangGraph 4-Node Adaptive Agent
+      LangGraph 4-Node Adaptive Gemini Data Agent
       langchain-google-alloydb-pg
         AlloyDBEngine (IAM Auth)
         AlloyDBVectorStore
         ScaNNIndex & ScaNNQueryOptions
     Zero-Trust Security
       Passwordless IAM DB Auth
-      Private Service Access VPC (No Public IP)
+      Private Service Access VPC Peering
       PostgreSQL Row-Level Security (RLS)
       Non-Superuser alloydbiamuser Role
       mTLS AlloyDB Python Connector
     Serverless Compute & DevOps
       Cloud Run Service (Scale-to-Zero)
-      Cloud Run Jobs (Private VPC Bootstrap)
+      Cloud Run Jobs (Private VPC COPY Bootstrap)
       Cloud Build Multi-Stage Docker
       Artifact Registry
       One-Command Teardown Scripts
-    Interactive Studio UI
+    Interactive Web Studio
       Gemini Data Agent Tab
       ScaNN vs HNSW Benchmark Lab
-      Interactive Animated Mindmap Tab
+      Animated Architecture Mindmap (1->7 Walkthrough)
       FinOps TCO Optimizer
       Architecture & Code Reference
 ```
 
----
-
-### 3. Live Hybrid Query + Row-Level Security Sequence Diagram
+### 2. Live Hybrid Query + Row-Level Security Sequence Diagram
 
 ```mermaid
 sequenceDiagram
     actor User
-    participant Agent as LangGraph Gemini Data Agent
+    participant Run as Cloud Run (FastAPI + LangGraph)
     participant Gemini as Vertex AI (Gemini 2.5 Flash)
     participant AlloyDB as AlloyDB PG 16 (Private VPC + IAM Auth)
 
-    User->>Agent: "Waterproof alpine jacket under $350 in stock in US-EAST rated 4.5+" (tenant_apex)
-    Agent->>Gemini: Extract structured SQL predicates + precision intent
-    Gemini-->>Agent: {in_stock: true, max_price: 350, region: "US-EAST", min_rating: 4.5, mode: "balanced_fast"}
-    Agent->>Agent: Adaptive Router selects ScaNN SQ8 + num_leaves_to_search=25
-    Agent->>AlloyDB: BEGIN; SELECT set_config('app.current_tenant_id', 'tenant_apex', true);
-    Agent->>AlloyDB: SET LOCAL scann.num_leaves_to_search = 25;
-    Agent->>AlloyDB: SELECT ... WHERE in_stock AND price <= 350 AND region = 'US-EAST' ORDER BY embedding <=> $1 LIMIT 6
+    User->>Run: "Waterproof alpine jacket under $350 in stock in US-EAST rated 4.5+" (tenant_apex)
+    Run->>Gemini: Extract structured SQL predicates + precision intent
+    Gemini-->>Run: {in_stock: true, max_price: 350, region: "US-EAST", min_rating: 4.5, mode: "balanced_fast"}
+    Run->>Run: Adaptive Router selects ScaNN SQ8 + num_leaves_to_search=25
+    Run->>AlloyDB: BEGIN; SELECT set_config('app.current_tenant_id', 'tenant_apex', true);
+    Run->>AlloyDB: SET LOCAL scann.num_leaves_to_search = 25;
+    Run->>AlloyDB: SELECT ... WHERE in_stock AND price <= 350 AND region = 'US-EAST' ORDER BY embedding <=> $1 LIMIT 6
     Note over AlloyDB: Planner pairs B-Tree filter bitmap + RLS policy inside ScaNN leaf scan
-    AlloyDB-->>Agent: Top-6 ACID-verified SKUs + EXPLAIN (ANALYZE, BUFFERS) + HNSW comparison
-    Agent-->>User: Grounded answer with live stock, pricing & side-by-side latency telemetry
+    AlloyDB-->>Run: Top-6 ACID-verified SKUs + EXPLAIN (ANALYZE, BUFFERS) + HNSW comparison
+    Run-->>User: Grounded answer with live stock, pricing & side-by-side latency telemetry
 ```
 
----
-
-### 4. ScaNN vs. HNSW Internals Mindmap View
+### 3. AlloyDB ScaNN vs. pgvector HNSW Internals Mindmap
 
 ```mermaid
 mindmap
-  root((Vector Index Comparison))
+  root((Vector Index Internals))
     pgvector HNSW (Baseline)
       Hierarchical Navigation Graph
       Random Pointer-Chasing Traversal
       4.16x Higher RAM (58.59 MB @ 50K rows)
       Post-Filtering Waste under Tight Filters
-      Hard 2,000-Dimension Limit (Blocks 3,072-d)
+      Hard 2,000-Dimension Cap (Blocks 3,072-d)
     AlloyDB ScaNN (Google Research)
       K-Means Space-Partitioning Tree
       Sequential SIMD Leaf Scanning
@@ -154,7 +126,7 @@ mindmap
 
 ## Google Cloud Tools & Technologies Used
 
-| Layer | Technology / Google Cloud Service | Exact Role in AlloyPulse AI |
+| Layer | Technology / Google Cloud Service | Role in AlloyPulse AI |
 | :--- | :--- | :--- |
 | **Database Engine** | **Google Cloud AlloyDB for PostgreSQL 16** | Unified ACID operational OLTP + high-dimensional vector database with disaggregated auto-scaling storage and Read Pools. |
 | **Vector Index** | **`alloydb_scann` (`0.1.4`)** | Google Research's tree-quantized ANN index (`SQ8`, `FLAT`, `AUTO`) with Inline Bitmap Filtering and native 3,072-d support. |
@@ -164,7 +136,7 @@ mindmap
 | **Zero-Trust Security** | **IAM Database Auth + AlloyDB Python Connector + PG RLS** | Passwordless service-account authentication over mTLS + Private VPC + native PostgreSQL Row-Level Security tenant isolation. |
 | **Serverless Compute** | **Cloud Run Services & Cloud Run Jobs** | Scale-to-zero unified FastAPI + React hosting (`Direct VPC Egress`) + Private-VPC data loading & index-building bootstrap job. |
 | **CI/CD & Packaging** | **Cloud Build + Artifact Registry + Multi-Stage Docker** | Builds the Node.js 22 frontend and Python 3.12 runtime into a single hardened container image. |
-| **Frontend & Visualization** | **React 18 + TypeScript + Tailwind CSS + Recharts + SVG** | Interactive Gemini Data Agent UI, Benchmark Studio charts, Animated SVG Mindmaps, and FinOps TCO Optimizer. |
+| **Frontend & Visualization** | **React 18 + TypeScript + Tailwind CSS + Recharts + SVG** | Interactive Gemini Data Agent UI, Benchmark Studio charts, Animated GCP Architecture Mindmap, and FinOps TCO Optimizer. |
 | **Local Dev Portability** | **AlloyDB Omni (Docker)** | Allows community developers to run live `alloydb_scann` benchmarks locally for \$0 before deploying to GCP. |
 
 ---
@@ -186,8 +158,6 @@ Measured live on **AlloyDB (`alloypulse-cluster`, 8 vCPU / 64 GB, `us-central1`)
 
 ### Option 1: Deploy to Google Cloud (AlloyDB 30-Day Free Trial + Cloud Run)
 
-Provision AlloyDB (Free Trial), Private VPC, IAM DB Auth, Cloud Run Service, and Private-VPC Bootstrap Job:
-
 ```bash
 export GCP_PROJECT_ID="your-gcp-project-id"
 export GCP_REGION="us-central1"
@@ -196,7 +166,7 @@ export ALLOYDB_ADMIN_PASSWORD="YourStrongBootstrapPassword!"
 bash infra/setup_gcp.sh
 ```
 
-**Important — Stop Billing Immediately After Demo:**
+**One-Command Teardown (Stops All Hourly Billing Immediately):**
 ```powershell
 # Windows PowerShell
 .\infra\teardown_gcp.ps1
@@ -233,14 +203,15 @@ Open **http://localhost:8080**.
 
 ```text
 vectorsearch/
-├── README.md                              # Full architecture, mindmaps, tech stack & quickstart
-├── MEDIUM_ARTICLE.md                      # Publish-ready Medium deep-dive article
+├── README.md                              # Animated GCP diagram, mindmaps, tech stack & quickstart
+├── MEDIUM_ARTICLE.md                      # Publish-ready Medium step-by-step tutorial
 ├── TUTORIAL.md                            # AEO-optimized developer reference guide
-├── DEMO_SCRIPT.md                         # 5-minute demo video recording storyboard
+├── DEMO_SCRIPT.md                         # Teleprompter-ready 5-6 min demo video script
 ├── Dockerfile                             # Multi-stage React + FastAPI Cloud Run container
 ├── docker-compose.yml                     # Local AlloyDB Omni Docker Compose setup
 ├── docs/
-│   └── architecture_mindmap.html          # Standalone interactive animated SVG mindmap
+│   ├── alloypulse_gcp_architecture.svg    # Animated Google Cloud Architecture diagram (GitHub-native)
+│   └── architecture_mindmap.html          # Interactive GCP Docs Diagram + Mindmap + 1->7 Walkthrough
 ├── infra/
 │   ├── schema.sql                         # Extensions, tables, B-Tree filters, RLS policies & metrics view
 │   ├── setup_gcp.sh                       # Google Cloud AlloyDB + Cloud Run provisioning script
@@ -270,8 +241,9 @@ vectorsearch/
 
 ## Community & Publishing Resources
 
+- **Animated Google Cloud Architecture SVG:** [`docs/alloypulse_gcp_architecture.svg`](docs/alloypulse_gcp_architecture.svg)
+- **Interactive Animated Mindmap & 1→7 Walkthrough:** [`docs/architecture_mindmap.html`](docs/architecture_mindmap.html)
 - **Medium Article (Ready to Publish):** [`MEDIUM_ARTICLE.md`](MEDIUM_ARTICLE.md)
 - **AEO Technical Guide:** [`TUTORIAL.md`](TUTORIAL.md)
-- **Interactive Animated Mindmap:** [`docs/architecture_mindmap.html`](docs/architecture_mindmap.html)
 - **5-Minute Demo Video Script:** [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
 - **Companion Jupyter Notebook:** [`notebooks/alloydb_scann_hands_on.ipynb`](notebooks/alloydb_scann_hands_on.ipynb)

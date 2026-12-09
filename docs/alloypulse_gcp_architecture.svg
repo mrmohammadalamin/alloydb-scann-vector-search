@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" role="img" aria-label="AlloyPulse AI — Google Cloud Solution Architecture & Animated Working Flows">
+  <defs>
+    <style>
+      .title { font: 800 22px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 13px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #475569; }
+      .zone-title { font: 700 12px 'Inter', 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+      .card-title { font: 700 13px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #0f172a; }
+      .card-gcp { font: 700 10.5px 'Inter', 'Segoe UI', system-ui, sans-serif; }
+      .card-desc { font: 500 10.5px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #475569; }
+      .mono { font: 600 10px 'JetBrains Mono', 'Consolas', monospace; }
+      .step-num { font: 800 11px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #ffffff; }
+      .flow-label { font: 700 10.5px 'Inter', 'Segoe UI', system-ui, sans-serif; fill: #1e293b; }
+      .pill-text { font: 700 10px 'Inter', 'Segoe UI', system-ui, sans-serif; }
+      .dash-flow {
+        stroke-dasharray: 8 6;
+        animation: dashMove 1.4s linear infinite;
+      }
+      .dash-flow-slow {
+        stroke-dasharray: 6 6;
+        animation: dashMove 2.2s linear infinite;
+      }
+      @keyframes dashMove {
+        to { stroke-dashoffset: -28; }
+      }
+    </style>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="dotGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4285F4"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34A853"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9334E6"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA8600"/>
+    </marker>
+
+    <pattern id="gcpDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- Official Google Cloud Architecture Center Clean Canvas -->
+  <rect width="1280" height="760" rx="18" fill="#f8fafc"/>
+  <rect width="1280" height="760" rx="18" fill="url(#gcpDots)"/>
+  <rect x="0" y="0" width="1280" height="6" rx="3" fill="#4285F4"/>
+  <rect x="320" y="0" width="320" height="6" fill="#EA4335"/>
+  <rect x="640" y="0" width="320" height="6" fill="#FBBC04"/>
+  <rect x="960" y="0" width="320" height="6" fill="#34A853"/>
+
+  <!-- Header Banner -->
+  <g transform="translate(32, 26)">
+    <!-- Google Cloud Inspired Emblem -->
+    <rect x="0" y="2" width="40" height="40" rx="10" fill="#e8f0fe" stroke="#4285F4" stroke-width="1.5"/>
+    <path d="M12 25 a6 6 0 0 1 1-11.9 a8 8 0 0 1 15.2 2.4 a5 5 0 0 1 -.2 9.5 Z" fill="none" stroke="#4285F4" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="20" cy="22" r="2.6" fill="#34A853"/>
+
+    <text x="54" y="20" class="title">AlloyPulse AI — Google Cloud Solution Architecture &amp; Working Flows</text>
+    <text x="54" y="39" class="subtitle">Real-World Vector Search: Hands-On Performance with AlloyDB for PostgreSQL, ScaNN Index, Vertex AI &amp; LangChain</text>
+
+    <!-- Legend Pills -->
+    <g transform="translate(830, 6)">
+      <rect x="0" y="0" width="90" height="24" rx="12" fill="#e8f0fe" stroke="#4285F4"/>
+      <text x="45" y="15.5" text-anchor="middle" class="pill-text" fill="#1967d2">Compute / API</text>
+
+      <rect x="98" y="0" width="84" height="24" rx="12" fill="#f3e8ff" stroke="#9334E6"/>
+      <text x="140" y="15.5" text-anchor="middle" class="pill-text" fill="#7e22ce">Vertex AI</text>
+
+      <rect x="190" y="0" width="96" height="24" rx="12" fill="#e6f4ea" stroke="#34A853"/>
+      <text x="238" y="15.5" text-anchor="middle" class="pill-text" fill="#137333">AlloyDB ScaNN</text>
+
+      <rect x="294" y="0" width="92" height="24" rx="12" fill="#fef7e0" stroke="#EA8600"/>
+      <text x="340" y="15.5" text-anchor="middle" class="pill-text" fill="#b06000">Security / VPC</text>
+    </g>
+  </g>
+
+  <!-- Outer Google Cloud Project Boundary -->
+  <rect x="220" y="88" width="1032" height="585" rx="16" fill="#ffffff" fill-opacity="0.72" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <rect x="238" y="76" width="338" height="24" rx="6" fill="#1e293b"/>
+  <text x="250" y="92" class="zone-title" fill="#ffffff">GOOGLE CLOUD PROJECT (us-central1 • construction-464020)</text>
+
+  <!-- Zone 1: Serverless Compute (Cloud Run) -->
+  <rect x="242" y="118" width="320" height="330" rx="14" fill="#eff6ff" fill-opacity="0.65" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="258" y="140" class="zone-title" fill="#1967d2">1. Serverless Runtime (Cloud Run)</text>
+
+  <!-- Zone 2: Google AI / Vertex AI -->
+  <rect x="590" y="118" width="636" height="170" rx="14" fill="#faf5ff" fill-opacity="0.75" stroke="#9334E6" stroke-width="1.5"/>
+  <text x="606" y="140" class="zone-title" fill="#7e22ce">2. Google AI &amp; Embeddings (Vertex AI)</text>
+
+  <!-- Zone 3: Private VPC & AlloyDB -->
+  <rect x="590" y="310" width="636" height="344" rx="14" fill="#ecfdf5" fill-opacity="0.78" stroke="#34A853" stroke-width="1.8"/>
+  <text x="606" y="332" class="zone-title" fill="#137333">3. Private VPC / Private Service Access — AlloyDB for PostgreSQL 16 (Zero Public IP)</text>
+
+  <!-- Zone 4: CI/CD & Security Governance -->
+  <rect x="242" y="468" width="320" height="186" rx="14" fill="#fffbeb" fill-opacity="0.82" stroke="#EA8600" stroke-width="1.5"/>
+  <text x="258" y="490" class="zone-title" fill="#b06000">4. Zero-Trust IAM &amp; DevOps Automation</text>
+
+  <!-- ==================== CARDS ==================== -->
+
+  <!-- External User / Browser Card -->
+  <g transform="translate(26, 200)" filter="url(#cardShadow)">
+    <rect width="166" height="148" rx="14" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+    <rect width="166" height="34" rx="14" fill="#1e293b"/>
+    <rect y="20" width="166" height="14" fill="#1e293b"/>
+    <text x="14" y="22" class="card-gcp" fill="#38bdf8">END USER / DEVELOPER</text>
+    <text x="14" y="56" class="card-title">Multi-Tenant User</text>
+    <text x="14" y="74" class="card-desc">• Natural language query</text>
+    <text x="14" y="90" class="card-desc">• Live stock + price filters</text>
+    <text x="14" y="106" class="card-desc">• Tenant RLS switcher</text>
+    <rect x="12" y="118" width="142" height="20" rx="6" fill="#f1f5f9"/>
+    <text x="83" y="132" text-anchor="middle" class="mono" fill="#334155">HTTPS / Browser Studio</text>
+  </g>
+
+  <!-- Card: Cloud Run Unified App -->
+  <g transform="translate(260, 156)" filter="url(#cardShadow)">
+    <rect width="284" height="108" rx="12" fill="#ffffff" stroke="#4285F4" stroke-width="1.5"/>
+    <rect x="12" y="14" width="32" height="32" rx="8" fill="#e8f0fe"/>
+    <polygon points="22,20 38,30 22,40 26,30" fill="#4285F4"/>
+    <text x="54" y="27" class="card-gcp" fill="#1967d2">GOOGLE CLOUD RUN SERVICE</text>
+    <text x="54" y="44" class="card-title">AlloyPulse AI (FastAPI + React)</text>
+    <text x="14" y="68" class="card-desc">Serves Gemini Data Agent UI, Benchmark Lab,</text>
+    <text x="14" y="83" class="card-desc">Animated Mindmap &amp; FinOps TCO (min=0 scale)</text>
+    <text x="14" y="99" class="mono" fill="#1967d2">Direct VPC Egress • private-ranges-only</text>
+  </g>
+
+  <!-- Card: LangGraph 4-Node Adaptive Agent -->
+  <g transform="translate(260, 282)" filter="url(#cardShadow)">
+    <rect width="284" height="148" rx="12" fill="#ffffff" stroke="#4285F4" stroke-width="1.5"/>
+    <rect x="12" y="12" width="32" height="32" rx="8" fill="#dbeafe"/>
+    <circle cx="28" cy="28" r="9" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <circle cx="28" cy="28" r="3" fill="#2563eb"/>
+    <text x="54" y="25" class="card-gcp" fill="#1d4ed8">LANGGRAPH + LANGCHAIN-ALLOYDB-PG</text>
+    <text x="54" y="42" class="card-title">4-Node Gemini Data Agent</text>
+    <text x="14" y="64" class="card-desc">Node 1: Extract SQL filters (price, stock, region)</text>
+    <text x="14" y="80" class="card-desc">Node 2: Adaptive Router (ScaNN SQ8 vs FLAT)</text>
+    <text x="14" y="96" class="card-desc">Node 3: RLS Hybrid Vector Search + EXPLAIN</text>
+    <text x="14" y="112" class="card-desc">Node 4: ACID-Verified Grounded Synthesis</text>
+    <rect x="12" y="122" width="260" height="18" rx="5" fill="#eff6ff"/>
+    <text x="142" y="135" text-anchor="middle" class="mono" fill="#1d4ed8">AlloyDBVectorStore + ScaNNQueryOptions</text>
+  </g>
+
+  <!-- Card: Vertex AI Gemini 2.5 Flash -->
+  <g transform="translate(612, 156)" filter="url(#cardShadow)">
+    <rect width="288" height="114" rx="12" fill="#ffffff" stroke="#9334E6" stroke-width="1.5"/>
+    <rect x="12" y="14" width="32" height="32" rx="8" fill="#f3e8ff"/>
+    <path d="M28 19 L31 27 L39 30 L31 33 L28 41 L25 33 L17 30 L25 27 Z" fill="#9334E6"/>
+    <text x="54" y="27" class="card-gcp" fill="#7e22ce">VERTEX AI GENERATIVE MODELS</text>
+    <text x="54" y="44" class="card-title">Gemini 2.5 Flash</text>
+    <text x="14" y="68" class="card-desc">• Parses natural language into SQL predicates</text>
+    <text x="14" y="84" class="card-desc">• Detects precision intent (SQ8 vs FLAT)</text>
+    <text x="14" y="100" class="card-desc">• Synthesizes grounded answers with citations</text>
+  </g>
+
+  <!-- Card: Vertex AI Embeddings -->
+  <g transform="translate(920, 156)" filter="url(#cardShadow)">
+    <rect width="286" height="114" rx="12" fill="#ffffff" stroke="#9334E6" stroke-width="1.5"/>
+    <rect x="12" y="14" width="32" height="32" rx="8" fill="#fae8ff"/>
+    <rect x="19" y="21" width="6" height="18" rx="2" fill="#a21caf"/>
+    <rect x="27" y="25" width="6" height="14" rx="2" fill="#c026d3"/>
+    <rect x="35" y="18" width="6" height="21" rx="2" fill="#9334E6"/>
+    <text x="54" y="27" class="card-gcp" fill="#86198f">VERTEX AI EMBEDDINGS (MRL)</text>
+    <text x="54" y="44" class="card-title">gemini-embedding-001</text>
+    <text x="14" y="68" class="card-desc">• 1,536-d MRL for HNSW vs ScaNN benchmarks</text>
+    <text x="14" y="84" class="card-desc">• 3,072-d full precision (ScaNN native proof)</text>
+    <text x="14" y="100" class="mono" fill="#86198f">+ google_ml_integration in-DB ML support</text>
+  </g>
+
+  <!-- Card: AlloyDB Security & RLS Gate -->
+  <g transform="translate(612, 348)" filter="url(#cardShadow)">
+    <rect width="284" height="132" rx="12" fill="#ffffff" stroke="#34A853" stroke-width="1.6"/>
+    <rect x="12" y="12" width="32" height="32" rx="8" fill="#dcfce7"/>
+    <path d="M28 18 L37 22 V29 C37 34.5 33 38.5 28 40 C23 38.5 19 34.5 19 29 V22 Z" fill="#16a34a"/>
+    <text x="54" y="25" class="card-gcp" fill="#15803d">ALLOYDB ENGINE + ZERO-TRUST RLS</text>
+    <text x="54" y="42" class="card-title">PostgreSQL 16.15 Primary</text>
+    <text x="14" y="64" class="card-desc">• Passwordless IAM Auth (alloydbiamuser)</text>
+    <text x="14" y="80" class="card-desc">• Enforces Row-Level Security per transaction</text>
+    <text x="14" y="96" class="card-desc">• ACID-fresh stock, price &amp; rating B-Trees</text>
+    <rect x="12" y="104" width="260" height="20" rx="5" fill="#ecfdf5"/>
+    <text x="142" y="118" text-anchor="middle" class="mono" fill="#15803d">SET LOCAL app.current_tenant_id = 'tenant_apex'</text>
+  </g>
+
+  <!-- Card: alloydb_scann Index Engine -->
+  <g transform="translate(918, 348)" filter="url(#cardShadow)">
+    <rect width="288" height="132" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="1.8"/>
+    <rect x="12" y="12" width="32" height="32" rx="8" fill="#d1fae5"/>
+    <circle cx="28" cy="21" r="4" fill="#059669"/>
+    <circle cx="20" cy="34" r="3.5" fill="#10b981"/>
+    <circle cx="28" cy="36" r="3.5" fill="#10b981"/>
+    <circle cx="36" cy="34" r="3.5" fill="#10b981"/>
+    <line x1="28" y1="25" x2="20" y2="31" stroke="#059669" stroke-width="1.6"/>
+    <line x1="28" y1="25" x2="28" y2="33" stroke="#059669" stroke-width="1.6"/>
+    <line x1="28" y1="25" x2="36" y2="31" stroke="#059669" stroke-width="1.6"/>
+    <text x="54" y="25" class="card-gcp" fill="#047857">GOOGLE RESEARCH SCANN EXTENSION</text>
+    <text x="54" y="42" class="card-title">alloydb_scann v0.1.4</text>
+    <text x="14" y="64" class="card-desc">• SQ8 Quantization: 14.08 MB (4.16x less RAM)</text>
+    <text x="14" y="80" class="card-desc">• FLAT Mode: &gt;=99% Recall • AUTO: Zero-Knob</text>
+    <text x="14" y="96" class="card-desc">• Inline Bitmap + Adaptive Filtered Search</text>
+    <rect x="12" y="104" width="264" height="20" rx="5" fill="#ecfdf5"/>
+    <text x="144" y="118" text-anchor="middle" class="mono" fill="#047857">Native 3,072-d PCA (pgvector HNSW fails &gt;2000d)</text>
+  </g>
+
+  <!-- Card: Disaggregated Storage & Read Pools -->
+  <g transform="translate(612, 504)" filter="url(#cardShadow)">
+    <rect width="594" height="128" rx="12" fill="#ffffff" stroke="#34A853" stroke-width="1.4"/>
+    <text x="16" y="24" class="card-gcp" fill="#137333">ALLOYDB DISAGGREGATED INTELLIGENT STORAGE &amp; BENCHMARK ISOLATION</text>
+
+    <!-- 3 Mini Table Boxes -->
+    <g transform="translate(16, 36)">
+      <rect width="176" height="76" rx="8" fill="#fef2f2" stroke="#f43f5e"/>
+      <text x="10" y="20" class="mono" fill="#be123c">bench_hnsw (Baseline)</text>
+      <text x="10" y="38" class="card-desc">pgvector HNSW (m=16, ef=64)</text>
+      <text x="10" y="54" class="card-desc">RAM: 58.59 MB • Post-filter</text>
+      <text x="10" y="68" class="mono" fill="#be123c">Blocked at &gt;2,000 dims</text>
+    </g>
+
+    <g transform="translate(208, 36)">
+      <rect width="176" height="76" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+      <text x="10" y="20" class="mono" fill="#047857">bench_scann_sq8 (Fast)</text>
+      <text x="10" y="38" class="card-desc">ScaNN SQ8 (num_leaves=500)</text>
+      <text x="10" y="54" class="card-desc">RAM: 14.08 MB (4.16x less)</text>
+      <text x="10" y="68" class="mono" fill="#047857">Inline Bitmap Filtering</text>
+    </g>
+
+    <g transform="translate(400, 36)">
+      <rect width="178" height="76" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+      <text x="10" y="20" class="mono" fill="#1d4ed8">bench_scann_flat + 3072d</text>
+      <text x="10" y="38" class="card-desc">ScaNN FLAT (&gt;=99% Recall)</text>
+      <text x="10" y="54" class="card-desc">RAM: 44.38 MB + 3072d OK</text>
+      <text x="10" y="68" class="mono" fill="#1d4ed8">Read Pools + Auto-Scale 64TB</text>
+    </g>
+  </g>
+
+  <!-- Card: Cloud IAM & VPC Peering -->
+  <g transform="translate(260, 504)" filter="url(#cardShadow)">
+    <rect width="284" height="62" rx="10" fill="#ffffff" stroke="#EA8600" stroke-width="1.4"/>
+    <text x="14" y="22" class="card-gcp" fill="#b06000">CLOUD IAM + PRIVATE SERVICE ACCESS</text>
+    <text x="14" y="40" class="card-title">alloypulse-agent@....iam</text>
+    <text x="14" y="54" class="card-desc">mTLS AlloyDB Connector • Zero DB Passwords</text>
+  </g>
+
+  <!-- Card: Cloud Build + Artifact Registry + Bootstrap Job -->
+  <g transform="translate(260, 578)" filter="url(#cardShadow)">
+    <rect width="284" height="62" rx="10" fill="#ffffff" stroke="#EA8600" stroke-width="1.4"/>
+    <text x="14" y="22" class="card-gcp" fill="#b06000">CLOUD BUILD + ARTIFACT REGISTRY + RUN JOB</text>
+    <text x="14" y="40" class="card-title">alloypulse-bootstrap (Private VPC)</text>
+    <text x="14" y="54" class="card-desc">COPY loads 200K vectors + builds all indexes</text>
+  </g>
+
+  <!-- ==================== ANIMATED WORKING FLOWS (NUMBERED 1 -> 7) ==================== -->
+
+  <!-- Flow 1: User -> Cloud Run -->
+  <path id="f1" d="M 192 250 L 256 215" fill="none" stroke="#4285F4" stroke-width="2.6" class="dash-flow" marker-end="url(#arrowBlue)"/>
+  <circle r="5" fill="#4285F4" filter="url(#dotGlow)"><animateMotion dur="2.0s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle>
+  <circle cx="222" cy="222" r="11" fill="#4285F4"/><text x="222" y="226" text-anchor="middle" class="step-num">1</text>
+
+  <!-- Flow 2: Cloud Run -> LangGraph Agent -->
+  <path id="f2" d="M 402 264 L 402 279" fill="none" stroke="#4285F4" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+
+  <!-- Flow 3: Agent -> Vertex AI Gemini 2.5 Flash -->
+  <path id="f3" d="M 544 316 C 578 316, 576 214, 608 214" fill="none" stroke="#9334E6" stroke-width="2.6" class="dash-flow" marker-end="url(#arrowPurple)"/>
+  <circle r="5" fill="#9334E6" filter="url(#dotGlow)"><animateMotion dur="2.3s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></circle>
+  <circle cx="574" cy="252" r="11" fill="#9334E6"/><text x="574" y="256" text-anchor="middle" class="step-num">2</text>
+
+  <!-- Flow 4: Gemini -> Embeddings -->
+  <path id="f4" d="M 900 214 L 916 214" fill="none" stroke="#9334E6" stroke-width="2.4" marker-end="url(#arrowPurple)"/>
+  <circle cx="908" cy="196" r="10" fill="#9334E6"/><text x="908" y="200" text-anchor="middle" class="step-num">3</text>
+
+  <!-- Flow 5: Agent -> AlloyDB Primary via Private VPC + IAM Auth -->
+  <path id="f5" d="M 544 378 L 608 398" fill="none" stroke="#34A853" stroke-width="2.8" class="dash-flow" marker-end="url(#arrowGreen)"/>
+  <circle r="5.5" fill="#34A853" filter="url(#dotGlow)"><animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#f5"/></animateMotion></circle>
+  <circle cx="575" cy="378" r="11" fill="#34A853"/><text x="575" y="382" text-anchor="middle" class="step-num">4</text>
+
+  <!-- Flow 6: AlloyDB RLS -> ScaNN Index -->
+  <path id="f6" d="M 896 414 L 914 414" fill="none" stroke="#10b981" stroke-width="2.8" marker-end="url(#arrowGreen)"/>
+  <circle cx="905" cy="396" r="10" fill="#059669"/><text x="905" y="400" text-anchor="middle" class="step-num">5</text>
+
+  <!-- Flow 7: ScaNN -> Benchmark Tables / Disaggregated Storage -->
+  <path id="f7" d="M 1062 480 L 1062 500" fill="none" stroke="#34A853" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+  <path id="f7b" d="M 754 480 L 754 500" fill="none" stroke="#34A853" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+
+  <!-- Flow 8: IAM Auth -> AlloyDB (Zero Trust) -->
+  <path id="f8" d="M 544 534 C 574 534, 574 448, 608 448" fill="none" stroke="#EA8600" stroke-width="2.2" class="dash-flow-slow" marker-end="url(#arrowAmber)"/>
+  <circle r="4.5" fill="#EA8600" filter="url(#dotGlow)"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#f8"/></animateMotion></circle>
+  <circle cx="574" cy="496" r="10" fill="#EA8600"/><text x="574" y="500" text-anchor="middle" class="step-num">6</text>
+
+  <!-- Flow 9: Cloud Run Job Bootstrap -> AlloyDB Storage -->
+  <path id="f9" d="M 544 608 L 608 584" fill="none" stroke="#EA8600" stroke-width="2.2" class="dash-flow-slow" marker-end="url(#arrowAmber)"/>
+  <circle r="4.5" fill="#EA8600" filter="url(#dotGlow)"><animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#f9"/></animateMotion></circle>
+  <circle cx="575" cy="608" r="10" fill="#EA8600"/><text x="575" y="612" text-anchor="middle" class="step-num">7</text>
+
+  <!-- Bottom Working-Flow Key Strip -->
+  <g transform="translate(26, 690)">
+    <rect width="1226" height="52" rx="12" fill="#0f172a"/>
+    <text x="18" y="21" class="card-gcp" fill="#38bdf8">END-TO-END WORKING FLOWS:</text>
+    <text x="18" y="39" class="mono" fill="#e2e8f0">
+      [1] HTTPS Prompt -> Cloud Run   [2] Gemini 2.5 Extracts SQL Filters   [3] MRL 1,536d/3,072d Embeddings   [4] Private VPC + IAM Auth -> AlloyDB   [5] PG RLS + ScaNN Inline Filter (SQ8/FLAT)   [6] Zero-Trust IAM   [7] Private Bootstrap COPY Job
+    </text>
+  </g>
+</svg>
