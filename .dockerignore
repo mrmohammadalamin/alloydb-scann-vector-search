@@ -9,4 +9,5 @@ frontend/node_modules
 frontend/dist
 notebooks
 data
+demo
 benchmark_results

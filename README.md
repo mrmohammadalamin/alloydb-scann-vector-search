@@ -5,6 +5,7 @@
 [![LangChain](https://img.shields.io/badge/LangChain-langchain--google--alloydb--pg-1C3C3C)](https://github.com/googleapis/langchain-google-alloydb-pg-python)
 [![Cloud Run](https://img.shields.io/badge/Google%20Cloud-Cloud%20Run-4285F4?logo=googlecloud&logoColor=white)](https://cloud.google.com/run)
 [![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16%20%2B%20RLS-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Watch Demo Video](https://img.shields.io/badge/%E2%96%B6%20Watch%20Demo%20Video-1080p%20Narrated%20MP4%20(3%3A54)-EA4335)](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/raw/main/demo/alloypulse_ai_demo.mp4)
 
 **AlloyPulse AI** is a production-grade **Multi-Tenant Gemini Data Agent** and **Live AlloyDB ScaNN vs. pgvector HNSW Benchmark Studio**, built on Google Cloud for the **AlloyDB AEO Content Sprint**.
 
@@ -21,6 +22,60 @@ It solves a core real-world enterprise AI challenge: running **high-dimensional 
 
 ---
 
+## Full Narrated 1080p Demo Video (`3 min 54 sec`)
+
+[![Watch Full HD 1080p Narrated Demo Video](demo/01_gemini_data_agent_scann_sq8.png)](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/raw/main/demo/alloypulse_ai_demo.mp4)
+
+- **Watch / Download MP4 (`19.57 MB`, `1920×1080` H.264 + Google Cloud Neural2 Voiceover):** [**`demo/alloypulse_ai_demo.mp4`**](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/raw/main/demo/alloypulse_ai_demo.mp4) *(or view [`demo/alloypulse_ai_demo.mp4`](demo/alloypulse_ai_demo.mp4) in the repo)*
+- **Teleprompter Recording Script:** [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
+
+| Timestamp | Video Chapter | Live Engineering Proof |
+| :---: | :--- | :--- |
+| `0:00 – 0:44` | **Intro & Real-World Problem** | Why multi-tenant inventory filters + high-dim embeddings break separate vector DBs and `pgvector` HNSW. |
+| `0:44 – 1:31` | **Animated Google Cloud Architecture** | Live animated `1 → 7` working flows across Cloud Run, Vertex AI Gemini 2.5, Private VPC, IAM Auth, and AlloyDB ScaNN. |
+| `1:31 – 2:31` | **Live Gemini Data Agent & PG RLS** | 4-node LangGraph filter extraction, adaptive `SCANN_SQ8` vs `SCANN_FLAT` routing, `EXPLAIN (ANALYZE, BUFFERS)`, and zero-trust RLS isolation. |
+| `2:31 – 3:25` | **Live ScaNN vs. HNSW Lab & 3,072-d Proof** | **4.16x smaller RAM** (`14.08 MB` vs `58.59 MB`), **2x–3.5x faster** filtered search at 50K rows, and native **3,072-d** `gemini-embedding-001` proof. |
+| `3:25 – 3:54` | **FinOps TCO (20M Vectors) & Code** | **\$43,152/yr savings (60.8% lower TCO)** at 20M vectors, AlloyDB Read Pools, and copyable SQL/LangChain patterns. |
+
+---
+
+## Live Application & Google Cloud Console Walkthrough Gallery
+
+### 1. Gemini Data Agent — Live Hybrid Search + `ScaNN SQ8` + `EXPLAIN (ANALYZE, BUFFERS)`
+Running on live Google Cloud AlloyDB (`LIVE: ALLOYDB_GCP`), the 4-node **LangGraph Gemini Data Agent** extracts structured SQL predicates (`in_stock`, `max_price=350`, `warehouse_region=US-EAST`, `min_rating=4.5`), routes to **`SCANN_SQ8`**, enforces `RLS: tenant_apex`, and displays the live PostgreSQL `Custom Scan (vector scan)` + `Bitmap Index Scan` plan:
+
+![Gemini Data Agent — Live ScaNN SQ8 Hybrid Search & EXPLAIN ANALYZE](demo/01_gemini_data_agent_scann_sq8.png)
+
+### 2. Zero-Trust Multi-Tenant Security (PostgreSQL RLS) + High-Precision `ScaNN FLAT` (`1.58 ms`)
+Switching tenant context to **NovaTech Electronics (`tenant_nova`)** with **`ScaNN FLAT`** (>=99% recall) executes `SET LOCAL app.current_tenant_id = 'tenant_nova'` on our non-superuser IAM role (`alloydbiamuser`), returning strictly isolated electronics inventory in **`1.58 ms`** with zero cross-tenant leakage:
+
+![Multi-Tenant PostgreSQL RLS Isolation & ScaNN FLAT](demo/02_multi_tenant_rls_scann_flat.png)
+
+### 3. Live ScaNN vs. pgvector HNSW Benchmark Lab & Native 3,072-Dimension Proof
+Apples-to-apples benchmark across identical 50,000 × 1,536-d tables on AlloyDB PostgreSQL 16.15 showing **4.16x smaller index RAM** (`14.08 MB` SQ8 vs `58.59 MB` HNSW), dramatic filtered-search latency speedups, and live proof that **AlloyDB ScaNN natively indexes 3,072-d `gemini-embedding-001` vectors (`5.93 MB`)** where `pgvector` HNSW fails (`> 2000 dimensions` error):
+
+![Live AlloyDB ScaNN vs pgvector HNSW Benchmark Studio & 3072-d Proof](demo/06_scann_vs_hnsw_benchmark_lab.png)
+
+### 4. Interactive Animated Technical Mindmaps (3 Live Views)
+
+| Google Cloud Architecture Mindmap | Live Hybrid Query Execution Flow | ScaNN vs. HNSW Internals |
+| :---: | :---: | :---: |
+| ![GCP Architecture Mindmap](demo/03_animated_mindmap_gcp_arch.png) | ![Live Query Flow Mindmap](demo/04_animated_mindmap_query_flow.png) | ![ScaNN vs HNSW Internals Mindmap](demo/05_animated_mindmap_scann_vs_hnsw.png) |
+
+### 5. FinOps Cost Optimizer & Production SQL / LangChain Code Reference
+
+| Interactive FinOps & TCO Analyzer (`76.1%` / `\$22,152/yr` Savings @ 5M Vectors) | Enterprise Architecture Pillars + Copyable ScaNN SQL & LangChain SDK |
+| :---: | :---: |
+| ![FinOps & TCO Cost Optimizer](demo/07_finops_tco_optimizer.png) | ![Enterprise Architecture & Code Reference](demo/08_enterprise_architecture_code.png) |
+
+### 6. Live Google Cloud Console Verification (`construction-464020`, `us-central1`)
+
+| Google Cloud AlloyDB Cluster (`alloypulse-cluster` / `alloypulse-primary`) | Google Cloud Run Service (`alloypulse-ai`) Live Observability Metrics |
+| :---: | :---: |
+| ![GCP Console AlloyDB Cluster](demo/09_gcp_console_alloydb_cluster.png) | ![GCP Console Cloud Run Metrics](demo/10_gcp_console_cloud_run_metrics.png) |
+
+---
+
 ## Step-by-Step Working Flow: Which Process Uses Which Google Cloud Service?
 
 | Step | Application / AI Process | Google Cloud Service Used | Exact Technical Mechanism & Benefit |
@@ -29,7 +84,7 @@ It solves a core real-world enterprise AI challenge: running **high-dimensional 
 | **2** | **Serverless UI & API Serving** | **Google Cloud Run Service** (`min=0`) | Single multi-stage container serving React/Recharts Studio + FastAPI with **Direct VPC Egress** (`private-ranges-only`) and scale-to-zero billing. |
 | **3** | **Structured Filter Extraction & Grounded Synthesis** | **Vertex AI — Gemini 2.5 Flash** (`gemini-2.5-flash`) | LangGraph Node 1 extracts SQL predicates (`in_stock`, `max_price`, `region`, `min_rating`, `precision_intent`); Node 4 synthesizes live ACID-verified recommendations. |
 | **4** | **High-Dimensional Vectorization** | **Vertex AI Embeddings** (`gemini-embedding-001`) + `google_ml_integration` | Matryoshka (MRL) **1,536-d** vectors for apples-to-apples HNSW/ScaNN benchmarking + full **3,072-d** vectors proving ScaNN handles dimensions where HNSW fails (>2,000-d cap). |
-| **5** | **Adaptive Routing & Zero-Trust Tenant Isolation** | **Google Cloud AlloyDB (PostgreSQL 16.15)** + **Cloud IAM** + **Private VPC** | LangGraph Node 2 picks **ScaNN `SQ8`** (fast, 4.16x less RAM) vs **ScaNN `FLAT`** (≥99% recall); connects via **passwordless IAM Auth** (`alloydbiamuser`) and enforces `SET LOCAL app.current_tenant_id` **PostgreSQL RLS**. |
+| **5** | **Adaptive Routing & Zero-Trust Tenant Isolation** | **Google Cloud AlloyDB (PostgreSQL 16.15)** + **Cloud IAM** + **Private VPC** | LangGraph Node 2 picks **ScaNN `SQ8`** (fast, 4.16x less RAM) vs **ScaNN `FLAT`** (>=99% recall); connects via **passwordless IAM Auth** (`alloydbiamuser`) and enforces `SET LOCAL app.current_tenant_id` **PostgreSQL RLS**. |
 | **6** | **Hybrid Filtered Vector Search** | **AlloyDB ScaNN Extension** (`alloydb_scann v0.1.4`) + `langchain-google-alloydb-pg` | Pairs composite B-Tree indexes with K-means quantized leaf scans (**Inline Bitmap Filtering** & **Adaptive Filtering**) — returning Top-K ACID-fresh rows + live `EXPLAIN (ANALYZE, BUFFERS)`. |
 | **7** | **CI/CD & In-Region Bulk Vector Loading** | **Cloud Build** + **Artifact Registry** + **Cloud Run Jobs** | Hardened container built in Cloud Build; Private-VPC Cloud Run Job (`alloypulse-bootstrap`) loads 200K vectors via high-speed PostgreSQL `COPY` and builds all HNSW & ScaNN indexes with zero Public IP. |
 
@@ -203,12 +258,15 @@ Open **http://localhost:8080**.
 
 ```text
 vectorsearch/
-├── README.md                              # Animated GCP diagram, mindmaps, tech stack & quickstart
+├── README.md                              # Animated GCP diagram, video, gallery, mindmaps & quickstart
 ├── MEDIUM_ARTICLE.md                      # Publish-ready Medium step-by-step tutorial
 ├── TUTORIAL.md                            # AEO-optimized developer reference guide
 ├── DEMO_SCRIPT.md                         # Teleprompter-ready 5-6 min demo video script
 ├── Dockerfile                             # Multi-stage React + FastAPI Cloud Run container
 ├── docker-compose.yml                     # Local AlloyDB Omni Docker Compose setup
+├── demo/
+│   ├── alloypulse_ai_demo.mp4             # Full HD 1080p narrated demo video (3:54)
+│   └── 01..10_*.png                       # Live UI & Google Cloud Console verification screenshots
 ├── docs/
 │   ├── alloypulse_gcp_architecture.svg    # Animated Google Cloud Architecture diagram (GitHub-native)
 │   └── architecture_mindmap.html          # Interactive GCP Docs Diagram + Mindmap + 1->7 Walkthrough
@@ -241,6 +299,7 @@ vectorsearch/
 
 ## Community & Publishing Resources
 
+- **Full HD 1080p Narrated Demo Video:** [`demo/alloypulse_ai_demo.mp4`](demo/alloypulse_ai_demo.mp4)
 - **Animated Google Cloud Architecture SVG:** [`docs/alloypulse_gcp_architecture.svg`](docs/alloypulse_gcp_architecture.svg)
 - **Interactive Animated Mindmap & 1→7 Walkthrough:** [`docs/architecture_mindmap.html`](docs/architecture_mindmap.html)
 - **Medium Article (Ready to Publish):** [`MEDIUM_ARTICLE.md`](MEDIUM_ARTICLE.md)

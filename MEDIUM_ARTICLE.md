@@ -33,7 +33,9 @@ In this step-by-step hands-on guide, I will walk you through how we architected,
 
 ## Architecture Overview: How Everything Connects on Google Cloud
 
-*[Tip for Medium: Embed a GIF or screenshot of `docs/architecture_mindmap.html` or the **Animated Mindmap** tab right here!]*
+![AlloyPulse AI — Google Cloud Solution Architecture](docs/alloypulse_gcp_architecture.svg)
+
+![AlloyPulse AI — Interactive Animated Architecture Mindmap](demo/03_animated_mindmap_gcp_arch.png)
 
 Our architecture eliminates dual-database drift by converging transactional OLTP tables, high-dimensional vector indexes, multi-tenant RLS, and Gemini agent orchestration on Google Cloud:
 
@@ -341,5 +343,6 @@ gcloud alloydb clusters delete alloypulse-cluster --region=us-central1 --force -
 
 Grab the full source code, interactive animated architecture mindmap, Cloud Run Terraform/gcloud provisioning scripts, AlloyDB Omni Docker Compose setup, and companion Jupyter Notebook on GitHub:
 - **Repository:** https://github.com/mrmohammadalamin/alloydb-scann-vector-search
+- **Full HD 1080p Narrated Demo Video (3:54):** [`demo/alloypulse_ai_demo.mp4`](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/raw/main/demo/alloypulse_ai_demo.mp4)
 - **Interactive Animated Mindmap:** [`docs/architecture_mindmap.html`](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/blob/main/docs/architecture_mindmap.html)
 - **Hands-On Notebook:** [`notebooks/alloydb_scann_hands_on.ipynb`](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/blob/main/notebooks/alloydb_scann_hands_on.ipynb)
