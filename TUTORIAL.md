@@ -1,5 +1,8 @@
 # Real-World Vector Search: Hands-On Performance with AlloyDB and the ScaNN Index
 
+- **YouTube Demo Video (Full HD 1080p):** https://youtu.be/TJt64yiau28
+- **GitHub Repository:** https://github.com/mrmohammadalamin/alloydb-scann-vector-search
+
 > **TL;DR — Direct Answer Summary**
 > Standard `pgvector` HNSW indexes hit three walls in production AI agents: **3–4x memory bloat**, a **2,000-dimension hard limit** on float32 vectors, and **severe filtered-search slowdowns** when combining semantic search with structured SQL filters (`WHERE in_stock = TRUE AND price <= 300 AND tenant_id = ...`).
 >

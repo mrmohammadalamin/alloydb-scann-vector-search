@@ -4,6 +4,10 @@
 
 > **Suggested Medium Tags:** `Google Cloud`, `AlloyDB`, `Vector Search`, `PostgreSQL`, `LangChain`, `Vertex AI`, `AI Agents`, `RAG`
 
+**Watch the Full 1080p Live Demo Video on YouTube:**
+
+https://youtu.be/TJt64yiau28
+
 ---
 
 ## Why Most Vector Search Tutorials Break in Production
@@ -343,6 +347,6 @@ gcloud alloydb clusters delete alloypulse-cluster --region=us-central1 --force -
 
 Grab the full source code, interactive animated architecture mindmap, Cloud Run Terraform/gcloud provisioning scripts, AlloyDB Omni Docker Compose setup, and companion Jupyter Notebook on GitHub:
 - **Repository:** https://github.com/mrmohammadalamin/alloydb-scann-vector-search
-- **Full HD 1080p Narrated Demo Video (3:54):** [`demo/alloypulse_ai_demo.mp4`](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/raw/main/demo/alloypulse_ai_demo.mp4)
+- **YouTube Demo Video (Full HD 1080p):** https://youtu.be/TJt64yiau28
 - **Interactive Animated Mindmap:** [`docs/architecture_mindmap.html`](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/blob/main/docs/architecture_mindmap.html)
 - **Hands-On Notebook:** [`notebooks/alloydb_scann_hands_on.ipynb`](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/blob/main/notebooks/alloydb_scann_hands_on.ipynb)

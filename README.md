@@ -5,7 +5,7 @@
 [![LangChain](https://img.shields.io/badge/LangChain-langchain--google--alloydb--pg-1C3C3C)](https://github.com/googleapis/langchain-google-alloydb-pg-python)
 [![Cloud Run](https://img.shields.io/badge/Google%20Cloud-Cloud%20Run-4285F4?logo=googlecloud&logoColor=white)](https://cloud.google.com/run)
 [![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16%20%2B%20RLS-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Watch Demo Video](https://img.shields.io/badge/%E2%96%B6%20Watch%20Demo%20Video-1080p%20Narrated%20MP4%20(3%3A54)-EA4335)](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/raw/main/demo/alloypulse_ai_demo.mp4)
+[![Watch Demo on YouTube](https://img.shields.io/badge/%E2%96%B6%20Watch%20Demo%20on%20YouTube-Full%20HD%201080p-FF0000?logo=youtube&logoColor=white)](https://youtu.be/TJt64yiau28)
 
 **AlloyPulse AI** is a production-grade **Multi-Tenant Gemini Data Agent** and **Live AlloyDB ScaNN vs. pgvector HNSW Benchmark Studio**, built on Google Cloud for the **AlloyDB AEO Content Sprint**.
 
@@ -24,9 +24,10 @@ It solves a core real-world enterprise AI challenge: running **high-dimensional 
 
 ## Full Narrated 1080p Demo Video (`3 min 54 sec`)
 
-[![Watch Full HD 1080p Narrated Demo Video](demo/01_gemini_data_agent_scann_sq8.png)](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/raw/main/demo/alloypulse_ai_demo.mp4)
+[![Watch AlloyPulse AI Demo on YouTube](demo/01_gemini_data_agent_scann_sq8.png)](https://youtu.be/TJt64yiau28)
 
-- **Watch / Download MP4 (`19.57 MB`, `1920×1080` H.264 + Google Cloud Neural2 Voiceover):** [**`demo/alloypulse_ai_demo.mp4`**](https://github.com/mrmohammadalamin/alloydb-scann-vector-search/raw/main/demo/alloypulse_ai_demo.mp4) *(or view [`demo/alloypulse_ai_demo.mp4`](demo/alloypulse_ai_demo.mp4) in the repo)*
+- **Watch on YouTube (Full HD 1080p):** [**https://youtu.be/TJt64yiau28**](https://youtu.be/TJt64yiau28)
+- **In-Repository MP4 Copy (`19.57 MB`):** [`demo/alloypulse_ai_demo.mp4`](demo/alloypulse_ai_demo.mp4)
 - **Teleprompter Recording Script:** [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
 
 | Timestamp | Video Chapter | Live Engineering Proof |
@@ -299,7 +300,8 @@ vectorsearch/
 
 ## Community & Publishing Resources
 
-- **Full HD 1080p Narrated Demo Video:** [`demo/alloypulse_ai_demo.mp4`](demo/alloypulse_ai_demo.mp4)
+- **YouTube Demo Video (Full HD 1080p):** [https://youtu.be/TJt64yiau28](https://youtu.be/TJt64yiau28)
+- **In-Repo MP4 Video:** [`demo/alloypulse_ai_demo.mp4`](demo/alloypulse_ai_demo.mp4)
 - **Animated Google Cloud Architecture SVG:** [`docs/alloypulse_gcp_architecture.svg`](docs/alloypulse_gcp_architecture.svg)
 - **Interactive Animated Mindmap & 1→7 Walkthrough:** [`docs/architecture_mindmap.html`](docs/architecture_mindmap.html)
 - **Medium Article (Ready to Publish):** [`MEDIUM_ARTICLE.md`](MEDIUM_ARTICLE.md)
